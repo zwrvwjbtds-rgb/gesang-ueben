@@ -272,15 +272,15 @@
 <path class="Lyrics" d="M739.33,4136.72 L629.347,4136.72 L629.347,4145.32 L632.641,4145.32 C643.072,4145.5 646.549,4146.05 648.013,4147.88 C649.111,4149.53 649.111,4149.89 649.111,4159.23 L649.111,4246.33 C649.111,4255.67 649.111,4256.03 648.013,4257.68 C646.549,4259.51 643.072,4260.24 632.641,4260.24 L629.347,4260.24 L629.347,4268.84 L741.709,4268.84 L745.369,4219.98 L737.317,4219.98 C730.363,4252.56 722.86,4259.51 694.861,4260.24 L682.783,4260.24 C671.803,4259.88 669.058,4258.05 669.607,4251.46 L669.607,4204.79 L673.267,4204.79 C692.116,4204.06 698.887,4210.83 699.619,4231.15 L708.22,4231.15 L708.22,4171.12 L699.619,4171.12 C698.521,4189.06 691.384,4196.19 673.999,4196.19 L669.607,4196.19 L669.607,4154.47 C669.424,4146.78 671.254,4145.5 681.136,4145.32 L690.652,4145.32 C720.664,4145.14 728.167,4151.72 734.023,4183.38 L741.892,4183.38 L739.33,4136.72 M792.399,4183.57 L760.008,4185.58 L760.008,4193.45 L767.511,4193.45 C774.465,4193.63 775.38,4194.73 775.38,4202.6 L775.38,4254.94 C775.197,4257.68 775.014,4258.78 774.282,4259.69 C773.001,4261.34 769.341,4262.07 761.472,4262.26 L760.74,4262.26 L760.74,4268.84 L809.601,4268.84 L809.601,4262.26 L806.307,4262.26 C794.046,4261.89 792.399,4260.97 792.399,4254.39 L792.399,4244.5 C792.582,4213.76 803.562,4190.34 817.836,4189.6 C815.274,4192.53 814.542,4194.36 814.542,4197.84 C814.542,4203.7 818.751,4207.9 824.607,4207.9 C831.378,4207.9 835.77,4202.96 835.77,4195.64 C835.77,4186.68 829.548,4180.82 819.849,4180.82 C808.32,4180.82 798.438,4189.97 792.399,4206.26 L792.399,4183.57 "/>
 <polyline class="LyricsLineSegment" fill="none" stroke="#000000" stroke-width="8.27" stroke-linejoin="bevel" points="2130.23,6117.81 2179.84,6117.81" />
 <polyline class="LyricsLineSegment" fill="none" stroke="#000000" stroke-width="8.27" stroke-linejoin="bevel" points="2371.41,8032.01 2421.02,8032.01" />
-<polyline class="LyricsLineSegment" fill="none" stroke="#000000" stroke-width="8.27" stroke-linejoin="bevel" points="1253.38,3393.7 1302.99,3393.7" />
+<polyline class="LyricsLineSegment" fill="none" stroke="#000000" stroke-width="8.27" stroke-linejoin="bevel" points="928.221,3393.7 977.827,3393.7" />
 <polyline class="LyricsLineSegment" fill="none" stroke="#000000" stroke-width="8.27" stroke-linejoin="bevel" points="1139.99,4226.21 1189.6,4226.21" />
 <polyline class="LyricsLineSegment" fill="none" stroke="#000000" stroke-width="8.27" stroke-linejoin="bevel" points="2759.39,4226.21 2808.99,4226.21" />
 <polyline class="LyricsLineSegment" fill="none" stroke="#000000" stroke-width="8.27" stroke-linejoin="bevel" points="3927.66,4226.21 3977.27,4226.21" />
-<polyline class="LyricsLineSegment" fill="none" stroke="#000000" stroke-width="8.27" stroke-linejoin="bevel" points="1294.25,7070.25 1343.86,7070.25" />
-<polyline class="LyricsLineSegment" fill="none" stroke="#000000" stroke-width="8.27" stroke-linejoin="bevel" points="589.928,7070.25 639.534,7070.25" />
 <polyline class="LyricsLineSegment" fill="none" stroke="#000000" stroke-width="8.27" stroke-linejoin="bevel" points="4118.47,7070.25 4168.08,7070.25" />
 <polyline class="LyricsLineSegment" fill="none" stroke="#000000" stroke-width="8.27" stroke-linejoin="bevel" points="3403.99,7070.25 3453.59,7070.25" />
 <polyline class="LyricsLineSegment" fill="none" stroke="#000000" stroke-width="8.27" stroke-linejoin="bevel" points="2735.71,7070.25 2785.31,7070.25" />
+<polyline class="LyricsLineSegment" fill="none" stroke="#000000" stroke-width="8.27" stroke-linejoin="bevel" points="1294.25,7070.25 1343.86,7070.25" />
+<polyline class="LyricsLineSegment" fill="none" stroke="#000000" stroke-width="8.27" stroke-linejoin="bevel" points="589.928,7070.25 639.534,7070.25" />
 <polyline class="LyricsLineSegment" fill="none" stroke="#000000" stroke-width="8.27" stroke-linejoin="bevel" points="2841.48,8032.01 2891.08,8032.01" />
 <polyline class="LyricsLineSegment" fill="none" stroke="#000000" stroke-width="8.27" stroke-linejoin="bevel" points="1855.33,5225.05 1904.93,5225.05" />
 <polyline class="LyricsLineSegment" fill="none" stroke="#000000" stroke-width="8.27" stroke-linejoin="bevel" points="3491.69,5225.05 3541.29,5225.05" />
@@ -298,5 +298,5 @@
 <polyline class="LyricsLineSegment" fill="none" stroke="#000000" stroke-width="8.27" stroke-linejoin="bevel" points="1166.44,8032.01 1216.05,8032.01" />
 <polyline class="LyricsLineSegment" fill="none" stroke="#000000" stroke-width="8.27" stroke-linejoin="bevel" points="1412.49,8032.01 1462.1,8032.01" />
 <polyline class="LyricsLineSegment" fill="none" stroke="#000000" stroke-width="8.27" stroke-linejoin="bevel" points="2090.75,8032.01 2140.36,8032.01" />
-<polyline class="LyricsLineSegment" fill="none" stroke="#000000" stroke-width="8.27" stroke-linejoin="bevel" points="928.221,3393.7 977.827,3393.7" />
+<polyline class="LyricsLineSegment" fill="none" stroke="#000000" stroke-width="8.27" stroke-linejoin="bevel" points="1253.38,3393.7 1302.99,3393.7" />
 </svg>
