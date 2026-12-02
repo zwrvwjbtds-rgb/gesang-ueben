@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7a1f2b">
+<meta name="robots" content="noindex, nofollow">
+<title>Mini Miniband – Gesang üben</title>
+<style>
+  :root {
+    --papier: #f5efe4;
+    --karte: #fffdf8;
+    --tinte: #2a2019;
+    --leise: #74675a;
+    --rot: #7a1f2b;
+    --rot-hell: #f3dfe0;
+    --gold: #c9962b;
+    --linie: #e3d9c8;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--papier);
+    color: var(--tinte);
+    font: 17px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+  h1, h2 { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-weight: 600; text-wrap: balance; }
+  button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+  button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .breite { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+
+  /* Startseite */
+  .kopf { padding: 28px 0 8px; }
+  .kopf small { display: block; letter-spacing: .14em; text-transform: uppercase; font-size: 12px; color: var(--rot); font-weight: 700; }
+  .kopf h1 { margin: 4px 0 6px; font-size: 32px; line-height: 1.15; }
+  .kopf p { margin: 0; color: var(--leise); }
+  .liste { list-style: none; margin: 20px 0 40px; padding: 0; display: grid; gap: 10px; }
+  .liste button {
+    width: 100%; text-align: left; background: var(--karte); border: 1px solid var(--linie); border-radius: 14px;
+    padding: 14px 16px; display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: center; min-height: 72px;
+    transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+  }
+  .liste button:hover { border-color: var(--rot); box-shadow: 0 4px 14px rgba(122, 31, 43, .10); }
+  .liste button:active { transform: scale(.985); }
+  .liste .knopf { width: 44px; height: 44px; border-radius: 50%; background: var(--rot); display: grid; place-items: center; }
+  .liste .knopf svg { width: 18px; height: 18px; fill: #fff; margin-left: 3px; }
+  .liste b { display: block; font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-size: 19px; font-weight: 600; line-height: 1.25; }
+  .liste span { color: var(--leise); font-size: 14px; }
+
+  /* Liedseite */
+  .zurueck { background: none; border: 0; padding: 14px 0 6px; color: var(--rot); font-weight: 600; min-height: 48px; }
+  .lied h2 { margin: 0; font-size: 26px; line-height: 1.2; }
+  .lied .hinweis { margin: 2px 0 0; color: var(--leise); font-size: 14px; }
+  .strophen { display: flex; gap: 8px; margin: 14px 0 0; flex-wrap: wrap; }
+  .strophen button {
+    border: 1px solid var(--linie); background: var(--karte); border-radius: 999px; padding: 0 16px; min-height: 44px; font-weight: 600;
+  }
+  .strophen button[aria-pressed="true"] { background: var(--rot); border-color: var(--rot); color: #fff; }
+  .strophen button.dran { border-color: var(--rot); box-shadow: inset 0 0 0 1.5px var(--rot); color: var(--rot); }
+  .strophen button.alle { border-style: dashed; border-color: var(--rot); color: var(--rot); }
+  .strophen button.alle[aria-pressed="true"] { border-style: solid; color: #fff; }
+  .meldung { margin: 14px 0 0; padding: 10px 14px; background: var(--rot-hell); border-radius: 10px; font-size: 15px; }
+  .blatt {
+    position: relative; margin: 14px 0 0; background: #fff; border: 1px solid var(--linie); border-radius: 14px; overflow: hidden;
+    box-shadow: 0 2px 10px rgba(42, 32, 25, .05); cursor: pointer;
+  }
+  .blatt img { display: block; width: 100%; height: auto; }
+  .zeiger {
+    position: absolute; left: 0; top: 0; width: 5.2%; border-radius: 6px; background: rgba(201, 150, 43, .30);
+    box-shadow: inset 0 0 0 1.5px rgba(201, 150, 43, .75); pointer-events: none;
+    transition: left .09s linear, top .2s ease; will-change: left, top;
+  }
+  .zeiger.wartet { background: rgba(122, 31, 43, .12); box-shadow: inset 0 0 0 1.5px rgba(122, 31, 43, .45); }
+  .tipp { color: var(--leise); font-size: 14px; margin: 10px 2px 0; }
+  .platz { height: 170px; }
+
+  /* Abspielleiste */
+  .leiste {
+    position: fixed; left: 0; right: 0; bottom: 0; background: rgba(255, 253, 248, .96); border-top: 1px solid var(--linie);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); padding: 10px 0 calc(10px + env(safe-area-inset-bottom));
+  }
+  .leiste .zeile { display: grid; grid-template-columns: 48px 64px 1fr; gap: 12px; align-items: center; }
+  .rund { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--linie); background: var(--karte); display: grid; place-items: center; padding: 0; }
+  .rund svg { width: 20px; height: 20px; fill: var(--tinte); }
+  .play { width: 64px; height: 64px; border-radius: 50%; border: 0; background: var(--rot); display: grid; place-items: center; padding: 0; box-shadow: 0 4px 14px rgba(122, 31, 43, .30); }
+  .play svg { width: 26px; height: 26px; fill: #fff; }
+  .play:active, .rund:active { transform: scale(.95); }
+  .stand { min-width: 0; }
+  .stand .wo { display: flex; justify-content: space-between; font-size: 13px; color: var(--leise); font-variant-numeric: tabular-nums; }
+  .stand .wo b { color: var(--rot); font-weight: 700; }
+  input[type=range] { width: 100%; margin: 6px 0 0; accent-color: var(--rot); height: 24px; }
+  .wahl { display: flex; gap: 18px; align-items: center; margin-top: 8px; font-size: 14px; color: var(--leise); flex-wrap: wrap; }
+  .wahl label { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; }
+  .wahl select { font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--linie); background: var(--karte); color: var(--tinte); }
+  .wahl input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--rot); }
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<div id="start" class="breite">
+  <header class="kopf">
+    <small>Mini Miniband</small>
+    <h1>Gesang üben</h1>
+    <p>Lied antippen, auf Play drücken und zu den Noten mitsingen.</p>
+  </header>
+  <ul class="liste" id="liste"></ul>
+</div>
+
+<div id="lied" class="breite lied" hidden>
+  <button class="zurueck" id="zurueck">‹ Alle Lieder</button>
+  <h2 id="titel"></h2>
+  <p class="hinweis" id="hinweis"></p>
+  <div class="strophen" id="strophen" role="group" aria-label="Strophe wählen"></div>
+  <p class="meldung" id="meldung" hidden>Zu diesem Lied sind bisher nur die Noten da – der Text wird noch eingetragen.</p>
+  <div class="blatt" id="blatt">
+    <img id="bild" alt="">
+    <div class="zeiger wartet" id="zeiger"></div>
+  </div>
+  <p class="tipp">Tipp: Einen Ton in den Noten antippen, um von dort weiterzuüben.</p>
+  <div class="platz"></div>
+
+  <div class="leiste">
+    <div class="breite">
+      <div class="zeile">
+        <button class="rund" id="vorn" aria-label="Von vorn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.5v14H6zM20 5v14L9.5 12z"/></svg>
+        </button>
+        <button class="play" id="play" aria-label="Abspielen">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path id="playform" d="M7 4v16l14-8z"/></svg>
+        </button>
+        <div class="stand">
+          <div class="wo"><span id="jetzt">0:00</span><b id="zaehler"></b><span id="ende">0:00</span></div>
+          <input type="range" id="regler" min="0" max="100" step="0.1" value="0" aria-label="Stelle im Lied">
+        </div>
+      </div>
+      <div class="wahl">
+        <label>Tempo
+          <select id="tempo">
+            <option value="1">normal</option>
+            <option value="0.9">90 %</option>
+            <option value="0.8">80 %</option>
+            <option value="0.7">70 %</option>
+          </select>
+        </label>
+        <label><input type="checkbox" id="schleife"> Wiederholen</label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<audio id="ton" preload="auto"></audio>
+
+<script src="lieder.js"></script>
+<script>
+(function () {
+  var L = window.LIEDER || [];
+  var $ = function (id) { return document.getElementById(id); };
+  var ton = $("ton"), zeiger = $("zeiger"), bild = $("bild"), blatt = $("blatt");
+  var lied = null, strophe = null, nr = 0, alle = false, letztesSystem = -1, laeuft = 0;
+  var PLAY = "M7 4v16l14-8z", PAUSE = "M6 4h4.5v16H6zM13.5 4H18v16h-4.5z";
+
+  // ---------- Startseite
+  L.forEach(function (l) {
+    var li = document.createElement("li"), b = document.createElement("button");
+    var n = l.strophen.length;
+    var unter = [l.hinweis, l.textFehlt ? "Text folgt" : (n > 1 ? n + " Strophen" : "")].filter(Boolean).join(" · ");
+    b.innerHTML = '<span class="knopf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l14-8z"/></svg></span><span><b></b><span></span></span>';
+    b.querySelector("b").textContent = l.titel;
+    b.querySelector("span span").textContent = unter;
+    b.addEventListener("click", function () { location.hash = l.id; });
+    li.appendChild(b);
+    $("liste").appendChild(li);
+  });
+
+  function zeit(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
+
+  // ---------- Lied öffnen
+  function oeffne(id) {
+    ton.pause();
+    lied = L.filter(function (l) { return l.id === id; })[0] || null;
+    $("start").hidden = !!lied;
+    $("lied").hidden = !lied;
+    if (!lied) { document.title = "Mini Miniband – Gesang üben"; return; }
+    document.title = lied.titel + " – Gesang üben";
+    $("titel").textContent = lied.titel;
+    $("hinweis").textContent = lied.hinweis;
+    $("hinweis").hidden = !lied.hinweis;
+    $("meldung").hidden = !lied.textFehlt;
+    var box = $("strophen");
+    box.innerHTML = "";
+    box.hidden = lied.strophen.length < 2;
+    lied.strophen.forEach(function (s, i) {
+      var b = document.createElement("button");
+      b.textContent = s.name || "Strophe " + (i + 1);
+      b.addEventListener("click", function () { waehle(false, i); });
+      box.appendChild(b);
+      var vorab = new Image();                 // schon laden, damit der Wechsel zur nächsten Strophe nicht stockt
+      vorab.src = s.bild;
+    });
+    if (lied.tonAlle) {
+      var a = document.createElement("button");
+      a.className = "alle";
+      a.textContent = "Alle Strophen";
+      a.addEventListener("click", function () { waehle(true, 0); });
+      box.appendChild(a);
+    }
+    alle = null;
+    waehle(false, 0);
+    window.scrollTo(0, 0);
+  }
+
+  // Eine Strophe einzeln oder alle am Stück: je eine eigene Aufnahme, beide mit Einzähler am Anfang.
+  function waehle(amStueck, i) {
+    ton.pause();
+    if (amStueck !== alle) {
+      alle = amStueck;
+      ton.src = alle ? lied.tonAlle : lied.ton;
+      ton.loop = $("schleife").checked;
+    } else {
+      try { ton.currentTime = 0; } catch (e) {}
+    }
+    zeige(i);
+    zeichne(true);
+  }
+
+  function zeige(i) {
+    nr = i;
+    strophe = lied.strophen[i];
+    Array.prototype.forEach.call($("strophen").children, function (b, k) {
+      var istAlle = b.className.indexOf("alle") >= 0;
+      b.setAttribute("aria-pressed", (istAlle ? alle : (!alle && k === i)) ? "true" : "false");
+      if (!istAlle) b.classList.toggle("dran", !!alle && k === i);
+    });
+    bild.src = strophe.bild;
+    bild.width = strophe.b;
+    bild.height = strophe.h;
+    bild.alt = "Noten: " + lied.titel + (strophe.name ? ", " + strophe.name : "");
+    letztesSystem = -1;
+  }
+
+  // ---------- Zeiger
+  function lage() {                          // welche Strophe läuft, und wie weit ist sie
+    var t = ton.currentTime || 0;
+    if (!alle) return { k: nr, t: t };
+    var k = Math.floor((t - lied.vorlauf + 0.3) / lied.abstand);      // Text wechselt kurz vor dem Einsatz
+    k = Math.max(0, Math.min(lied.strophen.length - 1, k));
+    return { k: k, t: t - k * lied.abstand };
+  }
+
+  function stelle(t) {                       // letzter Ton, der bei t schon begonnen hat
+    var P = strophe.punkte, a = 0, b = P.length - 1, m;
+    if (t < P[0][0]) return -1;
+    while (a < b) { m = (a + b + 1) >> 1; if (P[m][0] <= t) a = m; else b = m - 1; }
+    return a;
+  }
+
+  function zeichne(sofort) {
+    if (!strophe) return;
+    var g = ton.currentTime || 0, wo = lage();
+    if (wo.k !== nr) { zeige(wo.k); if (!sofort) window.scrollTo({ top: Math.max(0, window.scrollY + blatt.getBoundingClientRect().top - 90), behavior: "auto" }); }
+    var i = stelle(wo.t), p = strophe.punkte[Math.max(i, 0)], s = strophe.systeme[p[2]];
+    zeiger.classList.toggle("wartet", i < 0);
+    zeiger.style.left = (p[1] * 100 - 1.3) + "%";
+    zeiger.style.top = (s[0] * 100) + "%";
+    zeiger.style.height = (s[1] * 100) + "%";
+    if (p[2] !== letztesSystem) {
+      letztesSystem = p[2];
+      if (!sofort) rolle(s);
+    }
+    var d = ton.duration || 0;
+    $("jetzt").textContent = zeit(g);
+    $("ende").textContent = zeit(d);
+    if (d && document.activeElement !== $("regler")) $("regler").value = g / d * 100;
+    $("zaehler").textContent = (!ton.paused && g < lied.vorlauf) ? "Einzählen " + Math.min(lied.klicks, Math.floor(g / lied.klick) + 1)
+      : (alle ? "Strophe " + (nr + 1) + " von " + lied.strophen.length : "");
+  }
+
+  function rolle(s) {                         // die laufende Notenzeile sichtbar halten
+    var r = blatt.getBoundingClientRect();
+    var oben = r.top + s[0] * r.height, unten = oben + s[1] * r.height;
+    var frei = window.innerHeight - 170;      // Platz über der Abspielleiste
+    if (oben < 70 || unten > frei) {
+      var ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: window.scrollY + oben - 90, behavior: ruhig ? "auto" : "smooth" });
+    }
+  }
+
+  function schleife() { zeichne(false); if (!ton.paused) laeuft = requestAnimationFrame(schleife); }
+
+  // ---------- Bedienung
+  $("play").addEventListener("click", function () {
+    if (ton.paused) { if (ton.ended) ton.currentTime = 0; var p = ton.play(); if (p && p.catch) p.catch(function () {}); } else ton.pause();
+  });
+  $("vorn").addEventListener("click", function () { ton.currentTime = 0; letztesSystem = -1; zeichne(false); });
+  $("zurueck").addEventListener("click", function () { location.hash = ""; });
+  $("tempo").addEventListener("change", function () { ton.playbackRate = parseFloat(this.value); });
+  $("schleife").addEventListener("change", function () { ton.loop = this.checked; });
+  $("regler").addEventListener("input", function () { if (ton.duration) { ton.currentTime = this.value / 100 * ton.duration; zeichne(false); } });
+  function knopf() {                          // Play-Knopf zeigt immer, was die Aufnahme gerade tut
+    $("playform").setAttribute("d", ton.paused ? PLAY : PAUSE);
+    $("play").setAttribute("aria-label", ton.paused ? "Abspielen" : "Pause");
+  }
+  ton.addEventListener("play", function () {
+    knopf();
+    ton.playbackRate = parseFloat($("tempo").value);
+    cancelAnimationFrame(laeuft); schleife();
+  });
+  ton.addEventListener("pause", function () { knopf(); zeichne(false); });
+  ton.addEventListener("emptied", knopf);
+  ton.addEventListener("ended", knopf);
+  ton.addEventListener("loadedmetadata", function () { ton.playbackRate = parseFloat($("tempo").value); zeichne(true); });
+  ton.addEventListener("seeked", function () { zeichne(false); });
+
+  blatt.addEventListener("click", function (e) {    // Ton antippen -> von dort weiter
+    if (!strophe) return;
+    var r = blatt.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    var sys = -1, best = null, weg = 9;
+    strophe.systeme.forEach(function (s, k) { if (y >= s[0] && y <= s[0] + s[1]) sys = k; });
+    if (sys < 0) return;
+    strophe.punkte.forEach(function (p) { if (p[2] === sys && Math.abs(p[1] + 0.013 - x) < weg) { weg = Math.abs(p[1] + 0.013 - x); best = p; } });
+    if (best) { ton.currentTime = Math.max(0, best[0] - 0.02 + (alle ? nr * lied.abstand : 0)); zeichne(false); }
+  });
+
+  window.addEventListener("hashchange", function () { oeffne(location.hash.slice(1)); });
+  oeffne(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>
